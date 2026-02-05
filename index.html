@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavio & Dheniffer | Infinito ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root { --ouro: #e5c07b; --vinho: #5e0b15; --bg: #050505; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: #fff; font-family: 'Lora', serif; overflow-x: hidden; }
+
+        /* Efeito de Estrelas no Fundo */
+        #stars { position: fixed; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at center, #111 0%, #000 100%); }
+
+        /* Capa Monumental */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.postimg.cc/vgcJc5gT/IMG-20260117-201844-244.webp') center/cover fixed;
+            border-bottom: 2px solid var(--ouro);
+        }
+
+        .hero h1 { font-family: 'Cinzel Decorative'; font-size: clamp(2rem, 10vw, 4.5rem); color: var(--ouro); text-shadow: 0 0 20px rgba(229,192,123,0.5); }
+
+        /* O Relógio (Seu Pedido) */
+        .clock-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--ouro);
+            padding: 30px;
+            border-radius: 20px;
+            margin: -60px 20px 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,1);
+        }
+        .timer { font-family: 'Cinzel Decorative'; font-size: clamp(1rem, 5vw, 2rem); color: var(--ouro); letter-spacing: 2px; }
+
+        /* Fotos e História */
+        .content { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .chapter { margin-bottom: 80px; text-align: center; }
+        .frame { border: 2px solid var(--ouro); padding: 10px; background: #fff; margin-bottom: 30px; transform: rotate(-2deg); transition: 0.5s; }
+        .frame:nth-child(even) { transform: rotate(2deg); }
+        .frame img { width: 100%; display: block; filter: contrast(1.1); }
+        .frame:hover { transform: rotate(0deg) scale(1.02); }
+
+        /* Mensagens de Apoio (Seu Pedido) */
+        .kit-container { margin-top: 60px; }
+        .envelope {
+            background: rgba(229, 192, 123, 0.05);
+            border: 1px solid var(--ouro);
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .envelope:hover { background: rgba(229, 192, 123, 0.15); }
+        .envelope h3 { font-family: 'Cinzel Decorative'; font-size: 1rem; color: var(--ouro); }
+        .letter { max-height: 0; overflow: hidden; transition: 0.5s; font-style: italic; color: #ccc; line-height: 1.6; }
+        .envelope.open .letter { max-height: 200px; padding-top: 15px; }
+
+        /* Spotify */
+        .spotify { margin-top: 50px; border: 1px solid var(--ouro); border-radius: 12px; overflow: hidden; }
+
+        /* Partículas Mágicas */
+        .sparkle { position: fixed; pointer-events: none; color: var(--ouro); font-size: 15px; z-index: 9999; animation: float 1.5s forwards; }
+        @keyframes float { to { transform: translateY(-100px) scale(0); opacity: 0; } }
+    </style>
+</head>
+<body onmousemove="createSparkle(event)">
+
+    <div id="stars"></div>
+
+    <header class="hero">
+        <p style="letter-spacing: 5px; opacity: 0.8;">DHENIFFER & FLAVIO</p>
+        <h1>Nosso Infinito</h1>
+        <p style="font-family: 'Dancing Script'; font-size: 2rem; margin-top: 10px;">A vida é mais bonita com você.</p>
+    </header>
+
+    <div class="clock-container">
+        <p style="font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 10px;">TEMPO DE PURO AMOR</p>
+        <div id="live-clock" class="timer">Calculando segundos...</div>
+    </div>
+
+    <main class="content">
+        <section class="chapter">
+            <div class="frame"><img src="https://i.postimg.cc/vgcJc5gT/IMG-20260117-201844-244.webp"></div>
+            <p style="font-size: 1.2rem; line-height: 1.8;">Tudo começou em 17 de outubro. O que parecia um dia comum se tornou o marco inicial da maior felicidade da minha vida. Nesses 4 meses, você se tornou meu porto seguro e a minha melhor escolha todos os dias.</p>
+        </section>
+
+        <section class="chapter">
+            <div class="frame"><img src="https://i.postimg.cc/jwLpLywT/IMG-20260117-WA0493-2.jpg"></div>
+            <p style="font-size: 1.2rem; line-height: 1.8;">Olhar para nós é ter a certeza de que o destino caprichou. Obrigado por ser esse homem incrível, por me cuidar e por me fazer sentir a mulher mais amada do mundo. Eu te amo, Flavio!</p>
+        </section>
+
+        <section class="kit-container">
+            <h2 style="font-family: 'Cinzel Decorative'; color: var(--ouro); text-align: center; margin-bottom: 20px;">Para o Seu Coração ✨</h2>
+            
+            <div class="envelope" onclick="this.classList.toggle('open')">
+                <h3>📜 Se você estiver triste...</h3>
+                <div class="letter">Meu amor, levanta esse olhar! Você é a pessoa mais forte que eu conheço. Estou aqui do seu lado, hoje e sempre, para segurar sua mão e te dar todo o carinho do mundo. Sorria para mim! ❤️</div>
+            </div>
+
+            <div class="envelope" onclick="this.classList.toggle('open')">
+                <h3>📜 Se a saudade bater forte...</h3>
+                <div class="letter">A saudade é só o amor querendo estar perto. Fecha os olhos e sente o meu abraço. Logo estaremos juntos de novo para criar mais memórias lindas. Te espero com todo o meu amor! 🫂</div>
+            </div>
+
+            <div class="envelope" onclick="this.classList.toggle('open')">
+                <h3>📜 Se você estiver cansado...</h3>
+                <div class="letter">Descansa no meu carinho, vida. Tenho tanto orgulho do seu esforço! Deixa o cansaço aqui comigo e renova suas forças. Eu estarei aqui quando você acordar, te amando ainda mais. 😴</div>
+            </div>
+        </section>
+
+        <div class="spotify">
+            <iframe style="border-radius:12px" src="http://googleusercontent.com/spotify.com/5" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <footer style="text-align: center; padding: 80px 0;">
+            <p style="font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--ouro);">Feliz 4 meses, meu amor!</p>
+        </footer>
+    </main>
+
+    <script>
+        // Relógio (17/10/2025)
+        function startClock() {
+            const start = new Date('2025-10-17T00:00:00');
+            setInterval(() => {
+                const now = new Date();
+                const diff = now - start;
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                document.getElementById('live-clock').innerText = `${d}D ${h}H ${m}M ${s}S`;
+            }, 1000);
+        }
+        startClock();
+
+        // Efeito Visual Surpresa
+        function createSparkle(e) {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            s.innerHTML = '✨';
+            s.style.left = e.clientX + 'px';
+            s.style.top = e.clientY + 'px';
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 1500);
+        }
+    </script>
+</body>
+                                                   </html>
+                                                   
